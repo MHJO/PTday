@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>PTday</title>
+
+    <!-- PWA 설정 -->
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- JavaScript -->
+    <script src="js/db.js" defer></script>
+    <script src="js/thema.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+
+  <body>
+    <div class="app-container">
+      <!-- 상단 헤더 -->
+      <header class="app-header">
+        <div class="logo">
+          <h1>PTday</h1>
+          <span>My PT Diary</span>
+        </div>
+
+        <!-- <button type="button" class="btn-setting" aria-label="설정" id="settingsBtn">⚙</button> -->
+      </header>
+
+      <!-- 메인 콘텐츠 -->
+      <main>
+        <!-- 이용권 요약 -->
+        <section class="ticket-section">
+          <div class="section-title">
+            <h2>나의 PT 이용권</h2>
+            <span class="ticket-status">이용 중</span>
+          </div>
+
+          <div class="ticket-card">
+            <div class="ticket-info">
+              <span>잔여 횟수</span>
+              <strong>
+                <span id="remainingCount">7</span>
+                <small>회</small>
+              </strong>
+            </div>
+
+            <div class="ticket-progress">
+              <div class="progress-info">
+                <span>사용 현황</span>
+                <span id="usageText">3 / 10회</span>
+              </div>
+
+              <div class="progress-bar">
+                <div id="usageProgress" class="progress-value"></div>
+              </div>
+            </div>
+
+            <div class="ticket-footer">
+              <span>최근 결제일</span>
+              <strong id="lastPaymentDate">9999.01.01</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- 재결제 알림 -->
+        <section class="alert-section" id="ticketAlertSection" hidden>
+          <div class="alert-card">
+            <span class="alert-icon">🔔</span>
+
+            <div>
+              <strong id="ticketAlertTitle">PT 이용권 안내</strong>
+              <p id="ticketAlertMessage"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 월간 캘린더 -->
+        <section class="calendar-section">
+          <div class="section-title">
+            <h2>출석 캘린더</h2>
+          </div>
+
+          <div class="calendar-header">
+            <button type="button" id="prevMonth">‹</button>
+            <strong id="currentMonth">2026년 12월</strong>
+            <button type="button" id="nextMonth">›</button>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>일</span>
+            <span>월</span>
+            <span>화</span>
+            <span>수</span>
+            <span>목</span>
+            <span>금</span>
+            <span>토</span>
+          </div>
+
+          <div id="calendarDays" class="calendar-days">
+            <!-- JavaScript로 날짜 생성 -->
+          </div>
+
+          <div class="calendar-legend">
+            <span><i class="attendance-dot"></i> PT 출석</span>
+            <span><i class="payment-dot"></i> 결제일</span>
+          </div>
+        </section>
+
+        <!-- 하단 버튼 -->
+        <section class="action-section">
+          <button type="button" id="attendanceBtn" class="btn-primary">
+            ✓ 오늘 PT 출석하기
+          </button>
+
+          <button type="button" id="pastAttendanceBtn" class="btn-secondary">
+            + 지난 날짜 출석 등록
+          </button>
+
+          <button type="button" id="paymentBtn" class="btn-secondary">
+            + 결제 등록하기
+          </button>
+        </section>
+
+        <!-- 과거 출석 등록 팝업 -->
+        <div id="attendanceModal" class="modal-overlay">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>과거 출석 등록</h3>
+              <button type="button" id="closeAttendanceModal">✕</button>
+            </div>
+
+            <p>실제로 PT를 받은 날짜를 선택해 주세요.</p>
+
+            <input
+              type="date"
+              id="pastAttendanceDate"
+              aria-label="출석 날짜 선택"
+            />
+
+            <div class="modal-buttons">
+              <button type="button" id="cancelAttendanceBtn">취소</button>
+
+              <button type="button" id="confirmAttendanceBtn">출석 등록</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 결제 등록 팝업 -->
+        <div id="paymentModal" class="modal-overlay">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h3>PT 이용권 결제</h3>
+              <button type="button" id="closePaymentModal">✕</button>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentDate">결제일</label>
+              <input type="date" id="paymentDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="baseCount">기본 횟수</label>
+              <input type="number" id="baseCount" min="1" value="10" />
+            </div>
+
+            <div class="form-group">
+              <label for="bonusCount">보너스 횟수</label>
+              <input type="number" id="bonusCount" min="0" value="0" />
+            </div>
+
+            <div class="total-count-box">
+              <span>총 이용 횟수</span>
+              <strong id="totalPaymentCount">10회</strong>
+            </div>
+
+            <div class="form-group">
+              <label for="paymentPrice">결제 금액</label>
+              <input
+                type="number"
+                id="paymentPrice"
+                min="0"
+                placeholder="결제 금액 입력"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="paymentMemo">메모 (선택)</label>
+              <input
+                type="text"
+                id="paymentMemo"
+                placeholder="예: 12월 PT 재등록"
+              />
+            </div>
+
+            <div class="modal-buttons">
+              <button type="button" id="cancelPaymentBtn">취소</button>
+              <button type="button" id="confirmPaymentBtn">결제 등록</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- 하단 내비게이션 -->
+      <nav class="bottom-nav">
+        <button type="button" class="nav-item active">
+          <span>⌂</span>
+          <small>홈</small>
+        </button>
+
+        <button type="button" class="nav-item" id="historyBtn">
+          <span>▤</span>
+          <small>이용 내역</small>
+        </button>
+
+        <button type="button" class="nav-item" id="settingsBtn">
+          <span>⚙</span>
+          <small>설정</small>
+        </button>
+      </nav>
+    </div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./service-worker.js")
+            .then((registration) => {
+              console.log("PTday 서비스 워커 등록 완료:", registration.scope);
+            })
+            .catch((error) => {
+              console.error("서비스 워커 등록 실패:", error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>
