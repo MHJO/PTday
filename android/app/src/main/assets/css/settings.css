@@ -1,0 +1,331 @@
+/* ========================================
+   PTday - 설정 페이지
+======================================== */
+
+.settings-container {
+  padding-bottom: 100px;
+}
+
+.settings-section {
+  margin-bottom: 28px;
+}
+
+.settings-section-title {
+  margin-bottom: 13px;
+}
+
+.settings-section-title h2 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.settings-section-title p {
+  margin: 5px 0 0;
+  color: var(--text-sub);
+  font-size: 11px;
+}
+
+.settings-card {
+  padding: 5px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--white);
+  box-shadow: 0 3px 15px rgba(40, 40, 80, 0.03);
+}
+
+/* ========================================
+   설정 항목 공통
+======================================== */
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-item:last-child {
+  border-bottom: none;
+}
+
+.settings-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.settings-item-info strong {
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.settings-item-info small {
+  color: var(--text-sub);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   데이터 관리 버튼
+======================================== */
+
+.settings-btn {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.settings-btn:hover {
+  filter: brightness(0.96);
+}
+
+.danger-btn {
+  border-color: #e57373;
+  background: transparent;
+  color: #e57373;
+}
+
+.danger-btn:hover {
+  background: #e57373;
+  color: #fff;
+}
+
+/* ========================================
+   테마 선택
+======================================== */
+
+.theme-item {
+  border-bottom: none;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 5px 0 18px;
+}
+
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 5px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.theme-option.active {
+  border: 2px solid var(--primary);
+  background: var(--primary-light);
+}
+
+.theme-color {
+  width: 29px;
+  height: 29px;
+  border: 2px solid rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+}
+
+.theme-color.purple {
+  background: #8274dc;
+}
+
+.theme-color.green {
+  background: #65a982;
+}
+
+.theme-color.navy {
+  background: #344b70;
+}
+
+.theme-color.gold {
+  background: linear-gradient(135deg, #171717 50%, #c6a45c 50%);
+}
+
+.theme-option small {
+  color: var(--text-sub);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+/* ========================================
+   토글 스위치
+======================================== */
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.toggle-switch input {
+  width: 0;
+  height: 0;
+  opacity: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: #dddde5;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.toggle-slider::before {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  left: 3px;
+  bottom: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--primary);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(19px);
+}
+
+/* ========================================
+   이용권 설정 입력
+======================================== */
+
+.settings-form-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-form-item label {
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.settings-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settings-input-wrap input {
+  width: 65px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  color: var(--text-main);
+  text-align: center;
+  font-size: 12px;
+  outline: none;
+}
+
+.settings-input-wrap input:focus {
+  border-color: var(--primary);
+}
+
+.settings-input-wrap span {
+  color: var(--text-sub);
+  font-size: 11px;
+}
+
+/* ========================================
+   설정 저장 버튼
+======================================== */
+
+.settings-save-btn {
+  width: 100%;
+  height: 43px;
+  margin: 17px 0 12px;
+  border: none;
+  border-radius: 11px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.settings-save-btn:hover {
+  filter: brightness(0.95);
+}
+
+/* ========================================
+   앱 정보
+======================================== */
+
+.app-info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.app-info-item:last-child {
+  border-bottom: none;
+}
+
+.app-info-item span {
+  color: var(--text-sub);
+  font-size: 12px;
+}
+
+.app-info-item strong {
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   모바일 대응
+======================================== */
+
+@media (max-width: 360px) {
+  .settings-card {
+    padding: 5px 12px;
+  }
+
+  .settings-item-info small {
+    font-size: 9px;
+  }
+
+  .settings-btn {
+    padding: 7px 9px;
+  }
+
+  .theme-options {
+    gap: 5px;
+  }
+}

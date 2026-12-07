@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTday - 설정</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+
+    <!-- JavaScript -->
+    <script src="js/db.js" defer></script>
+    <script src="js/thema.js" defer></script>
+    <!-- 엑셀 라이브러리 -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+    <script src="js/settings.js" defer></script>
+    <script src="js/ticket-settings.js" defer></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- 상단 헤더 -->
+      <header class="app-header">
+        <div class="logo">
+          <h1>설정</h1>
+          <span>PTDAY SETTINGS</span>
+        </div>
+      </header>
+
+      <main class="settings-container">
+        <!-- 1. 데이터 관리 -->
+        <section class="settings-section">
+          <div class="settings-section-title">
+            <h2>📁 데이터 관리</h2>
+            <p>PTday 데이터를 안전하게 관리하세요.</p>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <strong>엑셀 내보내기</strong>
+                <small>출석 및 결제 내역을 엑셀 파일로 저장합니다.</small>
+              </div>
+              <button type="button" class="settings-btn" id="excelExportBtn">
+                내보내기
+              </button>
+            </div>
+
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <strong>엑셀 업로드</strong>
+                <small>엑셀 파일의 출석 및 결제 내역을 등록합니다.</small>
+              </div>
+              <button type="button" class="settings-btn" id="excelImportBtn">
+                업로드
+              </button>
+
+              <input
+                type="file"
+                id="excelFileInput"
+                accept=".xlsx, .xls"
+                hidden
+              />
+            </div>
+
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <strong>JSON 데이터 백업</strong>
+                <small>PTday의 전체 데이터를 백업 파일로 저장합니다.</small>
+              </div>
+              <button type="button" class="settings-btn" id="jsonBackupBtn">
+                백업
+              </button>
+            </div>
+
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <strong>JSON 데이터 복원</strong>
+                <small>기존 백업 파일을 이용해 데이터를 복원합니다.</small>
+              </div>
+              <button type="button" class="settings-btn" id="jsonRestoreBtn">
+                복원
+              </button>
+
+              <input
+                type="file"
+                id="jsonRestoreFile"
+                accept=".json,application/json"
+                hidden
+              />
+            </div>
+
+            <div class="settings-item danger-item">
+              <div class="settings-item-info">
+                <strong>데이터 초기화</strong>
+                <small>저장된 출석 및 결제 데이터를 모두 삭제합니다.</small>
+              </div>
+              <button
+                type="button"
+                class="settings-btn danger-btn"
+                id="dataResetBtn"
+              >
+                초기화
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 화면 설정 -->
+        <section class="settings-section">
+          <div class="settings-section-title">
+            <h2>🎨 화면 설정</h2>
+            <p>원하는 색상으로 PTday를 꾸며보세요.</p>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-item theme-item">
+              <div class="settings-item-info">
+                <strong>테마 색상</strong>
+                <small>앱 전체의 포인트 색상을 변경합니다.</small>
+              </div>
+            </div>
+
+            <div class="theme-options">
+              <button
+                type="button"
+                class="theme-option active"
+                data-theme="purple"
+              >
+                <span class="theme-color purple"></span>
+                <small>보라</small>
+              </button>
+
+              <button type="button" class="theme-option" data-theme="green">
+                <span class="theme-color green"></span>
+                <small>초록</small>
+              </button>
+
+              <button type="button" class="theme-option" data-theme="navy">
+                <span class="theme-color navy"></span>
+                <small>네이비</small>
+              </button>
+
+              <button type="button" class="theme-option" data-theme="gold">
+                <span class="theme-color gold"></span>
+                <small>블랙 골드</small>
+              </button>
+            </div>
+
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <strong>다크 모드</strong>
+                <small>어두운 배경의 화면을 사용합니다.</small>
+              </div>
+
+              <label class="toggle-switch">
+                <input type="checkbox" id="darkModeToggle" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 이용권 설정 -->
+        <section class="settings-section">
+          <div class="settings-section-title">
+            <h2>🎫 이용권 설정</h2>
+            <p>자주 사용하는 이용권 정보를 설정하세요.</p>
+          </div>
+
+          <div class="settings-card">
+            <div class="settings-form-item">
+              <label for="defaultBaseCount">기본 이용 횟수</label>
+              <div class="settings-input-wrap">
+                <input type="number" id="defaultBaseCount" min="1" value="10" />
+                <span>회</span>
+              </div>
+            </div>
+
+            <div class="settings-form-item">
+              <label for="defaultBonusCount">기본 보너스 횟수</label>
+              <div class="settings-input-wrap">
+                <input type="number" id="defaultBonusCount" min="0" value="0" />
+                <span>회</span>
+              </div>
+            </div>
+
+            <div class="settings-form-item">
+              <label for="alertCount">잔여 횟수 알림 기준</label>
+              <div class="settings-input-wrap">
+                <input type="number" id="alertCount" min="0" value="3" />
+                <span>회 이하</span>
+              </div>
+            </div>
+
+            <div class="settings-item">
+              <div class="settings-item-info">
+                <strong>잔여 횟수 알림</strong>
+                <small>이용권이 얼마 남지 않았을 때 알림을 표시합니다.</small>
+              </div>
+
+              <label class="toggle-switch">
+                <input type="checkbox" id="ticketAlertToggle" checked />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+
+            <button
+              type="button"
+              class="settings-save-btn"
+              id="saveTicketSettingsBtn"
+            >
+              설정 저장
+            </button>
+          </div>
+        </section>
+
+        <!-- 4. 앱 정보 -->
+        <section class="settings-section">
+          <div class="settings-section-title">
+            <h2>ℹ️ 앱 정보</h2>
+          </div>
+
+          <div class="settings-card">
+            <div class="app-info-item">
+              <span>앱 이름</span>
+              <strong>PTday</strong>
+            </div>
+
+            <div class="app-info-item">
+              <span>버전</span>
+              <strong>1.0.0</strong>
+            </div>
+
+            <div class="app-info-item">
+              <span>데이터 저장 방식</span>
+              <strong>IndexedDB</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 하단 내비게이션 -->
+      <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+          <span>⌂</span>
+          <small>홈</small>
+        </a>
+
+        <a href="history.html" class="nav-item">
+          <span>▤</span>
+          <small>이용 내역</small>
+        </a>
+
+        <a href="settings.html" class="nav-item active">
+          <span>⚙</span>
+          <small>설정</small>
+        </a>
+      </nav>
+    </div>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("./service-worker.js")
+            .then((registration) => {
+              console.log("PTday 서비스 워커 등록 완료:", registration.scope);
+            })
+            .catch((error) => {
+              console.error("서비스 워커 등록 실패:", error);
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PTday - 이용 내역</title>
+
+    <link rel="manifest" href="manifest.json" />
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/history.css" />
+
+    <script src="js/db.js" defer></script>
+    <script src="js/thema.js" defer></script>
+    <script src="js/history.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <header class="page-header">
+        <!-- <button id="backBtn">←</button> -->
+        <h1>이용 내역</h1>
+      </header>
+
+      <main>
+        <div class="history-tabs">
+          <button class="active" data-filter="all">전체</button>
+          <button data-filter="attendance">출석</button>
+          <button data-filter="payment">결제</button>
+        </div>
+
+        <!-- 기간 조회 -->
+        <div class="history-period">
+          <div class="period-inputs">
+            <input type="date" id="startDate" />
+            <span>~</span>
+            <input type="date" id="endDate" />
+          </div>
+
+          <button type="button" id="resetPeriodBtn">초기화</button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <!-- 이용 내역 표시 -->
+        </div>
+
+        <!-- 출석 수정 모달 -->
+        <div class="modal" id="editAttendanceModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2>출석 기록 수정</h2>
+              <button type="button" id="closeEditModal">×</button>
+            </div>
+
+            <div class="form-group">
+              <label for="editAttendanceDate">출석 날짜</label>
+              <input type="date" id="editAttendanceDate" />
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" id="cancelEditBtn">취소</button>
+              <button type="button" id="saveEditBtn">저장</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 결제 수정 모달 -->
+        <div class="modal" id="editPaymentModal">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2>결제 내역 수정</h2>
+              <button type="button" id="closePaymentEditModal">×</button>
+            </div>
+
+            <div class="form-group">
+              <label for="editPaymentDate">결제일</label>
+              <input type="date" id="editPaymentDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="editBaseCount">기본 횟수</label>
+              <input type="number" id="editBaseCount" min="1" />
+            </div>
+
+            <div class="form-group">
+              <label for="editBonusCount">보너스 횟수</label>
+              <input type="number" id="editBonusCount" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label for="editTotalCount">총 횟수</label>
+              <input type="number" id="editTotalCount" readonly />
+            </div>
+
+            <div class="form-group">
+              <label for="editPaymentPrice">결제 금액</label>
+              <input type="number" id="editPaymentPrice" min="0" />
+            </div>
+
+            <div class="form-group">
+              <label for="editPaymentMemo">메모</label>
+              <textarea id="editPaymentMemo"></textarea>
+            </div>
+
+            <div class="modal-actions">
+              <button type="button" id="cancelPaymentEditBtn">취소</button>
+              <button type="button" id="savePaymentEditBtn">저장</button>
+            </div>
+          </div>
+        </div>
+      </main>
+      <!-- 하단 내비게이션 -->
+      <nav class="bottom-nav">
+        <button
+          type="button"
+          class="nav-item"
+          onclick="location.href = 'index.html'"
+        >
+          <span>⌂</span>
+          <small>홈</small>
+        </button>
+
+        <button type="button" class="nav-item active">
+          <span>▤</span>
+          <small>이용 내역</small>
+        </button>
+
+        <button
+          type="button"
+          class="nav-item"
+          onclick="location.href = 'settings.html'"
+        >
+          <span>⚙</span>
+          <small>설정</small>
+        </button>
+      </nav>
+    </div>
+    <script></script>
+  </body>
+</html>
