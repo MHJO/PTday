@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
 
 import androidx.webkit.WebViewAssetLoader;
 
@@ -20,13 +22,13 @@ public class MainActivity extends Activity {
 
         WebSettings settings = webView.getSettings();
 
-        // JavaScript 활성화
         settings.setJavaScriptEnabled(true);
-
-        // DOM 저장소 활성화
         settings.setDomStorageEnabled(true);
 
-        // 로컬 파일을 HTTPS 방식으로 제공
+        // JavaScript 메시지 창 지원
+        webView.setWebChromeClient(new WebChromeClient());
+
+        // APK 내부 파일 로딩
         WebViewAssetLoader assetLoader =
                 new WebViewAssetLoader.Builder()
                         .addPathHandler(
@@ -35,23 +37,17 @@ public class MainActivity extends Activity {
                         )
                         .build();
 
-        webView.setWebViewClient(
-                new android.webkit.WebViewClient() {
+        webView.setWebViewClient(new WebViewClient() {
 
-                    @Override
-                    public android.webkit.WebResourceResponse
-                    shouldInterceptRequest(
-                            WebView view,
-                            android.webkit.WebResourceRequest request
-                    ) {
-                        return assetLoader.shouldInterceptRequest(
-                                request.getUrl()
-                        );
-                    }
-                }
-        );
+            @Override
+            public android.webkit.WebResourceResponse shouldInterceptRequest(
+                    WebView view,
+                    android.webkit.WebResourceRequest request) {
 
-        // PTday 시작 화면
+                return assetLoader.shouldInterceptRequest(request.getUrl());
+            }
+        });
+
         webView.loadUrl(
                 "https://appassets.androidplatform.net/assets/index.html"
         );
@@ -59,6 +55,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
+
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
         } else {
