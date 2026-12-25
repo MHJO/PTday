@@ -1,6 +1,7 @@
 package com.ptday.app;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.os.Bundle;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
@@ -12,6 +13,9 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
 
     private WebView webView;
+
+    private static final String HOME_URL =
+            "https://appassets.androidplatform.net/assets/index.html";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,10 +29,8 @@ public class MainActivity extends Activity {
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
 
-        // JavaScript 메시지 창 지원
         webView.setWebChromeClient(new WebChromeClient());
 
-        // APK 내부 파일 로딩
         WebViewAssetLoader assetLoader =
                 new WebViewAssetLoader.Builder()
                         .addPathHandler(
@@ -48,18 +50,41 @@ public class MainActivity extends Activity {
             }
         });
 
-        webView.loadUrl(
-                "https://appassets.androidplatform.net/assets/index.html"
-        );
+        webView.loadUrl(HOME_URL);
     }
 
     @Override
     public void onBackPressed() {
 
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
+        if (webView == null) {
             super.onBackPressed();
+            return;
+        }
+
+        String currentUrl = webView.getUrl();
+
+        // 현재 홈 화면인지 확인
+        boolean isHome = currentUrl != null &&
+                currentUrl.endsWith("/index.html");
+
+        if (!isHome) {
+
+            // 홈이 아니면 무조건 홈으로 이동
+            webView.loadUrl(HOME_URL);
+
+        } else {
+
+            // 홈 화면이면 앱 종료 확인
+            new AlertDialog.Builder(this)
+                    .setTitle("앱 종료")
+                    .setMessage("PTday를 종료하시겠습니까?")
+                    .setPositiveButton("종료", (dialog, which) -> {
+                        finish();
+                    })
+                    .setNegativeButton("취소", (dialog, which) -> {
+                        dialog.dismiss();
+                    })
+                    .show();
         }
     }
 }
